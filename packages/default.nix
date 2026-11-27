@@ -9,31 +9,25 @@
   nix-update-script,
   python3,
   cloudHomeDir ? "/var/lib/openhabcloud",
-}:
+}: let
+  urls = {
+    pname,
+    version,
+    ext,
+  }: let
+    path = "org/openhab/distro/${pname}/${version}/${pname}-${version}.${ext}";
+  in [
+    "https://openhab.jfrog.io/artifactory/libs-release-local/${path}"
+    "https://openhab.jfrog.io/artifactory/libs-milestone-local/${path}"
+    "https://bintray.com/openhab/mvn/download_file?file_path=${path}"
+    "https://repo1.maven.org/maven2/${path}"
+  ];
 
-let
-  urls =
-    {
-      pname,
-      version,
-      ext,
-    }:
-    let
-      path = "org/openhab/distro/${pname}/${version}/${pname}-${version}.${ext}";
-    in
-    [
-      "https://openhab.jfrog.io/artifactory/libs-release-local/${path}"
-      "https://openhab.jfrog.io/artifactory/libs-milestone-local/${path}"
-      "https://bintray.com/openhab/mvn/download_file?file_path=${path}"
-      "https://repo1.maven.org/maven2/${path}"
-    ];
-
-  addon =
-    {
-      pname ? "openhab-addons",
-      version,
-      hash,
-    }:
+  addon = {
+    pname ? "openhab-addons",
+    version,
+    hash,
+  }:
     stdenvNoCC.mkDerivation (finalAttrs: {
       inherit pname version;
 
@@ -50,12 +44,11 @@ let
       '';
     });
 
-  generic =
-    {
-      version,
-      hash,
-      openhabScriptVersionConstraints ? null,
-    }:
+  generic = {
+    version,
+    hash,
+    openhabScriptVersionConstraints ? null,
+  }:
     stdenvNoCC.mkDerivation rec {
       pname = "openhab";
       inherit version;
@@ -111,9 +104,7 @@ let
         maintainers = with lib.maintainers; [ peterhoeg ];
       };
     };
-
-in
-rec {
+in rec {
   openhab-cloud = buildNpmPackage rec {
     pname = "openhab-cloud";
     version = "2.0.12";
@@ -151,7 +142,7 @@ rec {
 
     passthru = {
       homeDir = cloudHomeDir;
-      updateScript = nix-update-script { };
+      updateScript = nix-update-script {};
     };
 
     meta = {
@@ -289,13 +280,13 @@ rec {
   };
 
   openhab52 = generic {
-    version = "5.2.3";
-    hash = "sha256-YNgO1AvUVa02uYOdU3LsfS8vTJvfDQEROW9COz7h9aA=";
+    version = "5.2.5";
+    hash = "sha256-4xPatSpXbYlxHQ16Tdt5A4D2/+agFFNkKYeJSf9b4KY=";
     openhabScriptVersionConstraints = ">=5.47.3;<6"; # floor documented
   };
 
   openhab52-addons = addon {
-    hash = "sha256-Zth976zj8KOkaqDgj7LzyP4yqwP062QXW+ov0lnag94=";
+    hash = "sha256-rFPoSjgPjJbIttAOu4hfwjT4ocHn7/xJunGZ3xD1pBc=";
     inherit (openhab52) version;
   };
 
