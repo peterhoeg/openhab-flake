@@ -21,9 +21,6 @@ all: cloud openhab2 openhab3 openhab4 openhab5
 # build openHAB-cloud
 @cloud: (_build ".#openhab-cloud")
 
-# build heartbeat
-@heartbeat: (_build ".#openhab-heartbeat")
-
 # build openHAB 2.x
 @openhab2: (_build ".#openhab2 .#openhab2-v1-addons .#openhab2-v2-addons")
 
