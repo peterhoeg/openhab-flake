@@ -290,6 +290,19 @@ in rec {
     inherit (openhab52) version;
   };
 
+  openhab53 = generic {
+    version = "5.3.0.M7";
+    hash = "sha256-MZKYPwOsGsTLnRmeeLFjsmh8pZNBpjql5uHeWyrzpoY=";
+    openhabScriptVersionConstraints = ">=5.47.3;<6"; # floor documented
+  };
+
+  openhab53-addons = addon {
+    hash = "sha256-QXugGlCOQ8ByKmHR3LiRwQQB7F5DjSUdK8iUSumLQjA=";
+    inherit (openhab53) version;
+  };
+
   openhab-stable = openhab52;
   openhab-stable-addons = openhab52-addons;
+  openhab-unstable = openhab53;
+  openhab-unstable-addons = openhab53-addons;
 }

@@ -33,6 +33,9 @@ openhab4: (_openhab "43")
 # build openHAB 5.2.x
 openhab5: (_openhab "52")
 
+# build openHAB 5.3.x
+openhab53: (_openhab "53")
+
 # build openHAB
 build: openhab5
 
