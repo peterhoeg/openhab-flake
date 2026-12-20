@@ -291,13 +291,13 @@ in rec {
   };
 
   openhab53 = generic {
-    version = "5.3.0.M7";
-    hash = "sha256-MZKYPwOsGsTLnRmeeLFjsmh8pZNBpjql5uHeWyrzpoY=";
+    version = "5.3.0.RC1";
+    hash = "sha256-xZrkkaJkOXV9DxFIqXGGtQXd8bOZ6CWbDoABqoNwMIk=";
     openhabScriptVersionConstraints = ">=5.47.3;<6"; # floor documented
   };
 
   openhab53-addons = addon {
-    hash = "sha256-QXugGlCOQ8ByKmHR3LiRwQQB7F5DjSUdK8iUSumLQjA=";
+    hash = "sha256-nw+jbe7ejKDEp8RS1zXbmh3uJOiPtCW3NSPUzx1k2JY=";
     inherit (openhab53) version;
   };
 
