@@ -293,7 +293,7 @@ in rec {
   openhab53 = generic {
     version = "5.3.0";
     hash = "sha256-KFefiU2uw7sG4a32syApjTCPovMpZ2nNFXdNEc80uTc=";
-    openhabScriptVersionConstraints = ">=5.52.0;<6"; # floor documented
+    openhabScriptVersionConstraints = ">=5.53.1;<6"; # floor documented
   };
 
   openhab53-addons = addon {
